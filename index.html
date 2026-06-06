@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SoftCity — Phones & Accessories (Ghana)</title>
+  <meta name="description" content="SoftCity — Phone, laptop & electronics accessories. WhatsApp orders. Based in Ghana." />
+  <!--
+    SoftCity single-file website (HTML + CSS + JS)
+    - Theme: green & gold
+    - Free hosting: Upload this file as index.html to a GitHub repo named softcity.github.io
+    - IMPORTANT: Replace the placeholder WhatsApp number in the JS (WHATSAPP_NUMBER) with your phone number in international format, e.g. +233201234567
+    - To add or edit products: open the products array inside the <script> near the bottom and edit entries.
+    - This site uses WhatsApp orders + manual MoMo payment. No payment gateway needed.
+  -->
+  <style>
+    :root{
+      --green:#0b7a3f; /* primary green */
+      --gold:#d4af37;   /* accent gold */
+      --dark:#0b2b1f;
+      --muted:#6b776f;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; color:#0c2b20}
+    .container{max-width:var(--max-width);margin:0 auto;padding:20px}
+    header{background:linear-gradient(90deg,var(--green), #0a6e39); color:white}
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,var(--gold),#ffd966);display:flex;align-items:center;justify-content:center;color:var(--dark);font-weight:700;font-size:18px}
+    .brand h1{margin:0;font-size:20px}
+    nav a{color:rgba(255,255,255,0.95);text-decoration:none;margin-left:16px}
+    .hero{padding:28px 20px;display:flex;gap:20px;align-items:center}
+    .hero .left{flex:1}
+    .hero h2{margin:0 0 8px 0;font-size:28px}
+    .hero p{margin:0 0 14px 0;color:var(--muted)}
+    .btn{background:var(--dark);color:white;padding:10px 14px;border-radius:8px;text-decoration:none;display:inline-block}
+    main{padding:18px 0}
+    .searchbar{display:flex;gap:10px;margin-bottom:16px}
+    .searchbar input{flex:1;padding:10px;border-radius:8px;border:1px solid #e6e6e6}
+    .filters{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+    .chip{padding:8px 12px;border-radius:999px;border:1px solid #e6e6e6;background:white;cursor:pointer}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+    .card{border-radius:12px;box-shadow:0 6px 18px rgba(11,43,32,0.06);background:white;overflow:hidden;border:1px solid #f0f0f0}
+    .card img{width:100%;height:160px;object-fit:cover;background:#f6f6f6}
+    .card .body{padding:12px}
+    .price{font-weight:700;color:var(--green)}
+    .muted{color:var(--muted);font-size:13px}
+    footer{border-top:1px solid #eee;padding:20px 0;margin-top:26px;background:#fbfbfb}
+
+    /* Cart drawer */
+    .cart-btn{position:fixed;right:18px;bottom:18px;background:var(--gold);color:#072216;padding:12px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,0.12);cursor:pointer;border:none}
+    .drawer{position:fixed;right:18px;bottom:72px;width:320px;max-height:70vh;background:white;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,0.12);overflow:auto;border:1px solid #eee;padding:12px;display:none}
+    .drawer.open{display:block}
+    .drawer h3{margin:0 0 8px 0}
+    .cart-item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed #efefef}
+    .cart-item img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+    .qty{display:flex;gap:6px;align-items:center}
+    .qty button{padding:6px;border-radius:6px;border:1px solid #ddd;background:#fff}
+
+    /* responsive tweaks */
+    @media(min-width:900px){
+      .hero{padding:36px}
+      .hero h2{font-size:36px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <div class="brand"><div class="logo">SC</div><div><h1>SoftCity</h1><div style="font-size:12px;color:rgba(255,255,255,0.9)">Phones • Laptops • Accessories</div></div></div>
+      <nav><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    </div>
+    <div class="container hero">
+      <div class="left">
+        <h2>Quality phone & laptop accessories — fast local delivery (Ghana)</h2>
+        <p>Chargers, cables, earphones, laptop stands, powerbanks and more. Order via WhatsApp and pay with MoMo.</p>
+        <a class="btn" href="#shop">Shop Now</a>
+      </div>
+      <div class="right" style="min-width:180px;text-align:center">
+        <div style="background:linear-gradient(180deg,var(--gold),#f7e7a1);padding:18px;border-radius:12px;color:var(--dark);font-weight:700">Free local pickup in Accra</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="shop">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="margin:0">Shop</h2><div class="muted">Select items and checkout via WhatsApp</div></div>
+
+      <div class="searchbar">
+        <input id="search" placeholder="Search products, e.g. charger, earbuds..." />
+        <select id="category">
+          <option value="all">All categories</option>
+        </select>
+      </div>
+
+      <div class="filters" id="filters"></div>
+
+      <div class="grid" id="productGrid">
+        <!-- products inserted by JS -->
+      </div>
+    </section>
+
+    <section id="about" style="margin-top:30px">
+      <h2>About SoftCity</h2>
+      <p class="muted">SoftCity is a local Ghanaian store selling phone and laptop accessories. Orders are placed via WhatsApp and paid using Mobile Money (MoMo). We deliver within Accra — nationwide shipping available.</p>
+    </section>
+
+    <section id="contact" style="margin-top:18px">
+      <h3>Contact & Orders</h3>
+      <p class="muted">To order: add items to cart and press <strong>Checkout via WhatsApp</strong>. You can also message us directly on WhatsApp.</p>
+      <p><strong>WhatsApp:</strong> <span id="waNumber">+233XXXXXXXXX</span></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+      <div>
+        <strong>SoftCity</strong> — Phone & Laptop Accessories<br>
+        <span class="muted">Proudly serving customers in Ghana</span>
+      </div>
+      <div>
+        <small class="muted">Built with ❤️ — Edit products in the code to add your inventory</small>
+      </div>
+    </div>
+  </footer>
+
+  <button class="cart-btn" id="openCart">Cart (<span id="cartCount">0</span>)</button>
+  <div class="drawer" id="cartDrawer">
+    <h3>Your Cart</h3>
+    <div id="cartItems"></div>
+    <div style="padding:10px 0;display:flex;justify-content:space-between;align-items:center"><strong>Total:</strong><div id="cartTotal">GHS 0.00</div></div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn" id="checkoutBtn">Checkout via WhatsApp</button>
+      <button class="btn" id="clearCart" style="background:#eee;color:var(--dark)">Clear</button>
+    </div>
+  </div>
+
+  <script>
+    // ====== CONFIG ======
+    const WHATSAPP_NUMBER = '+233201234567'; // REPLACE this with your WhatsApp number in international format
+    const CURRENCY = 'GHS';
+
+    // ====== SAMPLE PRODUCTS ======
+    // To add products: add objects to this array. id must be unique.
+    const products = [
+      {id:1,title:'Fast USB-C Charger 30W',category:'Chargers',price:79.00,image:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1200&auto=format&fit=crop&crop=entropy'},
+      {id:2,title:'Oraimo Bluetooth Earbuds',category:'Audio',price:129.00,image:'https://images.unsplash.com/photo-1580894908361-1f37bd0b2b03?q=80&w=1200&auto=format&fit=crop&crop=entropy'},
+      {id:3,title:'Adjustable Laptop Stand',category:'Laptop Accessories',price:149.00,image:'https://images.unsplash.com/photo-1587825140408-4e3a0a2b6d3d?q=80&w=1200&auto=format&fit=crop&crop=entropy'},
+      {id:4,title:'Powerbank 10,000mAh',category:'Power',price:99.00,image:'https://images.unsplash.com/photo-1555617117-08fdaae4f2f3?q=80&w=1200&auto=format&fit=crop&crop=entropy'},
+      {id:5,title:'Durable Lightning Cable 1m',category:'Cables',price:29.00,image:'https://images.unsplash.com/photo-1580910051073-1a0d1f4c6c19?q=80&w=1200&auto=format&fit=crop&crop=entropy'},
+      {id:6,title:'Wireless Mouse',category:'Computer',price:69.00,image:'https://images.unsplash.com/photo-1587825140417-3d9f0b0b2d1a?q=80&w=1200&auto=format&fit=crop&crop=entropy'}
+    ];
+
+    // Cart stored in memory (simple array of {id,qty})
+    let cart = [];
+
+    // Helper: format currency
+    function fmt(n){return CURRENCY + ' ' + Number(n).toFixed(2)}
+
+    // Render categories
+    const categories = Array.from(new Set(products.map(p=>p.category)));
+    const catSelect = document.getElementById('category');
+    categories.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;catSelect.appendChild(o)})
+
+    // Render filter chips
+    const filtersEl = document.getElementById('filters');
+    const allChip = document.createElement('div');allChip.className='chip';allChip.textContent='All';allChip.onclick=()=>{catSelect.value='all';renderProducts()};filtersEl.appendChild(allChip);
+    categories.forEach(c=>{const d=document.createElement('div');d.className='chip';d.textContent=c;d.onclick=()=>{catSelect.value=c;renderProducts()};filtersEl.appendChild(d)});
+
+    // Render products
+    const grid = document.getElementById('productGrid');
+    function renderProducts(){
+      const q = document.getElementById('search').value.toLowerCase();
+      const cat = document.getElementById('category').value;
+      grid.innerHTML='';
+      const list = products.filter(p=> (cat==='all' || p.category===cat) && (p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)) );
+      if(list.length===0){grid.innerHTML='<div class="muted">No products found</div>';return}
+      list.forEach(p=>{
+        const card=document.createElement('div');card.className='card';
+        card.innerHTML = `
+          <img src="${p.image}" alt="${p.title}"/>
+          <div class="body">
+            <div style="display:flex;justify-content:space-between;align-items:center"><div><strong>${p.title}</strong><div class="muted" style="font-size:12px">${p.category}</div></div><div class="price">${fmt(p.price)}</div></div>
+            <div style="margin-top:10px;display:flex;gap:8px"><button class="btn" onclick="addToCart(${p.id})">Add to cart</button><button class="chip" onclick="buyNow(${p.id})">Buy Now</button></div>
+          </div>
+        `;
+        grid.appendChild(card);
+      })
+    }
+    document.getElementById('search').addEventListener('input',renderProducts);
+    document.getElementById('category').addEventListener('change',renderProducts);
+    renderProducts();
+
+    // Cart functions
+    function addToCart(id){
+      const existing = cart.find(i=>i.id===id);
+      if(existing){existing.qty+=1}else cart.push({id,qty:1});
+      updateCartUI();
+      alert('Added to cart');
+    }
+    function buyNow(id){
+      addToCart(id);
+      openCart();
+    }
+    function updateCartUI(){
+      document.getElementById('cartCount').textContent = cart.reduce((s,i)=>s+i.qty,0);
+      const itemsEl = document.getElementById('cartItems');
+      itemsEl.innerHTML='';
+      if(cart.length===0){itemsEl.innerHTML='<div class="muted">Your cart is empty</div>';document.getElementById('cartTotal').textContent = fmt(0);return}
+      let total=0;
+      cart.forEach(ci=>{
+        const p = products.find(x=>x.id===ci.id);
+        const row = document.createElement('div');row.className='cart-item';
+        row.innerHTML = `
+          <img src="${p.image}" />
+          <div style="flex:1">
+            <div><strong>${p.title}</strong></div>
+            <div class="muted">${fmt(p.price)} x ${ci.qty}</div>
+          </div>
+          <div class="qty">
+            <button onclick="changeQty(${p.id}, -1)">-</button>
+            <div style="min-width:22px;text-align:center">${ci.qty}</div>
+            <button onclick="changeQty(${p.id}, 1)">+</button>
+          </div>
+        `;
+        itemsEl.appendChild(row);
+        total += p.price * ci.qty;
+      })
+      document.getElementById('cartTotal').textContent = fmt(total);
+    }
+    function changeQty(id,delta){
+      const idx = cart.findIndex(i=>i.id===id);
+      if(idx===-1) return;
+      cart[idx].qty += delta;
+      if(cart[idx].qty<=0) cart.splice(idx,1);
+      updateCartUI();
+    }
+
+    // Drawer controls
+    const cartBtn = document.getElementById('openCart');
+    const drawer = document.getElementById('cartDrawer');
+    cartBtn.addEventListener('click', openCart);
+    function openCart(){drawer.classList.toggle('open');updateCartUI();}
+
+    document.getElementById('clearCart').addEventListener('click',()=>{cart=[];updateCartUI()});
+
+    // Checkout via WhatsApp
+    document.getElementById('checkoutBtn').addEventListener('click',()=>{
+      if(cart.length===0){alert('Cart is empty');return}
+      const total = cart.reduce((s,i)=>{
+        const p = products.find(x=>x.id===i.id);return s + p.price * i.qty
+      },0);
+      const lines = cart.map(i=>{
+        const p = products.find(x=>x.id===i.id);return `${i.qty} x ${p.title} — ${fmt(p.price)} each`;
+      }).join('\n');
+      const message = `Hello SoftCity!%0AI would like to order:%0A${encodeURIComponent(lines)}%0A%0ATotal: ${encodeURIComponent(fmt(total))}%0A%0AName:%0AAddress:%0APreferred delivery/time:%0A%0AI will pay via MoMo.`;
+      const url = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER.replace('+','')}&text=${message}`;
+      // open in new tab
+      window.open(url,'_blank');
+    });
+
+    // show WA number in contact area
+    document.getElementById('waNumber').textContent = WHATSAPP_NUMBER;
+
+    // small safeguard: if user hasn't replaced the placeholder number warn them when pressing checkout
+    (function(){
+      const placeholder = '+233541463454
+        ';
+      document.getElementById('checkoutBtn').addEventListener('click',()=>{
+        if(WHATSAPP_NUMBER===placeholder){setTimeout(()=>{alert('Reminder: replace the WhatsApp number in the code with your phone number (e.g. +233201234567) before sharing the store publicly.')},200)}
+      })
+    })();
+
+    // Initial empty cart UI
+    updateCartUI();
+  </script>
+</body>
+</html>
